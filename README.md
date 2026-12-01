@@ -4,8 +4,9 @@
 
 在 WPS 协作里私聊或 @ 机器人，即可与本机运行的 DSH Agent 对话；回复由 Agent 生成后回投到 WPS 会话。
 
+> 包名 `@lin7397100/dsh-wpsxiezuo`，版本 `1.0.58-wps.2`。
 > 本仓库是 [`@michengai/dsh-im-connect`](https://github.com/MichengAI/dsh-im-connect) 的 fork，
-> 版本 `1.0.58-wps.1`，在保留全部原有渠道（企业微信 / 钉钉 / 飞书 / Lark / QQ / Telegram / Discord / Slack / 微信）的基础上新增 `WPS 协作` 渠道。
+> 在保留全部原有渠道（企业微信 / 钉钉 / 飞书 / Lark / QQ / Telegram / Discord / Slack / 微信）的基础上新增 `WPS 协作` 渠道。
 
 ---
 
@@ -35,8 +36,11 @@
 
 ### 2. 卸载上游插件
 
-本插件与 `@michengai/dsh-im-connect` **包名相同**（作为 fork 发布），两者不能并存 —— 它们会注册同一个 API 路径、读取同一份 `channels.json`。
-安装前请先在 **插件** 页移除上游版本。
+本插件是 `@michengai/dsh-im-connect` 的**替代实现**（包名不同，但功能是其超集）。
+两者不能并存 —— 它们会注册同一个 API 路径（`/api/michengai/dsh-im-connect`）、读写同一份
+`~/.dsh/dsh-im-connect/channels.json`。安装前请先在 **插件** 页移除上游版本。
+
+> 卸载上游**不会丢失**已配置的渠道账号：状态目录按功能名固定，安装本插件后自动接管。
 
 ### 3. 从 GitHub 安装
 
@@ -101,7 +105,8 @@ DSH 回复 ──► POST /v7/messages/create ──► WPS 会话
 | `lib/channels/factory.js`<br>`src/channels/factory.ts` | 注册 `case 'wpsxiezuo'` |
 | `lib/channels/meta.js`<br>`src/channels/meta.ts` | 新增渠道元数据与设置项 |
 | `lib/engine/session-id.js`<br>`src/engine/session-id.ts` | `ChannelId` 与 `CHANNEL_IDS` 加入 `wpsxiezuo` |
-| `package.json` | 版本 `1.0.58-wps.1`；新增依赖 `open-event-sdk@^1.0.2` |
+| `package.json`<br>`cordis.patch.yml` | 包名改为 `@lin7397100/dsh-wpsxiezuo`，版本 `1.0.58-wps.2`；新增依赖 `open-event-sdk@^1.0.2` |
+| `lib/client.js`<br>`client.js` | 客户端模块 id 与 `BUNDLE_KEY` 同步改为新包名 |
 
 ## 已知限制
 

@@ -1,6 +1,7 @@
 # WPS 协作渠道 fork 说明
 
-本目录是 `@michengai/dsh-im-connect` 的本地 fork，版本 `1.0.58-wps.1`（上游 `1.0.58`），
+本目录是 `@michengai/dsh-im-connect` 的本地 fork，以包名 `@lin7397100/dsh-wpsxiezuo`
+发行，版本 `1.0.58-wps.2`（上游 `1.0.58`），
 唯一目的：为 DSH 增加 **WPS 协作（WPS 365 开放平台企业机器人）** 渠道。
 
 ## 为什么需要 fork
@@ -45,7 +46,11 @@ npm pack   # 在本目录生成 tgz
 #   Plugins → 移除 @michengai/dsh-im-connect → 安装该 tgz
 ```
 
-当前 profile 指向：`C:\Users\lin\Documents\deepseek-harness\default-workspace\dsh-im-connect-wpsxiezuo-1.0.58-wps.1.tgz`
+当前 profile 指向：`C:\Users\lin\Documents\deepseek-harness\default-workspace\dsh-im-connect-wpsxiezuo-1.0.58-wps.2.tgz`
+
+> **包名一致性**：`package.json` 的 `name`、`cordis.patch.yml` 的 `name`、
+> `lib/client.js` 首行的模块 `id` 与 `BUNDLE_KEY`、根 `client.js` 的对应项必须全部一致，
+> 否则客户端插件加载不到（模块 id 由包名解析）。
 
 ## 升级上游
 

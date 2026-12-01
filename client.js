@@ -2,7 +2,7 @@
  * dsh-im-connect 浏览器端：IM助理设置页 + 工作区频道槽。
  */
 window.__ModuleLoader__.load({
-  id: "@michengai/dsh-im-connect",
+  id: "@lin7397100/dsh-wpsxiezuo",
   factory: (require) => {
     var module = { exports: {} };
     var exports = module.exports;
@@ -3388,11 +3388,11 @@ body:not([data-ds-dark-theme]) .ima-section-card{background:var(--dsw-alias-bg-l
     let styleEl = null;
     const ensureStyle = () => {
       if (styleEl && styleEl.isConnected) {
-        styleEl.setAttribute("data-plugin", "@michengai/dsh-im-connect");
+        styleEl.setAttribute("data-plugin", "@lin7397100/dsh-wpsxiezuo");
         return;
       }
       styleEl = document.createElement("style");
-      styleEl.setAttribute("data-plugin", "@michengai/dsh-im-connect");
+      styleEl.setAttribute("data-plugin", "@lin7397100/dsh-wpsxiezuo");
       styleEl.textContent = CSS + TITLE_LINK_CSS;
       document.head.appendChild(styleEl);
     };
@@ -6659,7 +6659,7 @@ body:not([data-ds-dark-theme]) .ima-section-card{background:var(--dsw-alias-bg-l
         || component.__dshAutomationOriginal !== undefined);
     }
 
-    const BUNDLE_KEY = "@michengai/dsh-im-connect";
+    const BUNDLE_KEY = "@lin7397100/dsh-wpsxiezuo";
     const SIDEBAR_PANEL_ID = "im-connect";
     const SIDEBAR_PANEL_ORDER = 3;
 
