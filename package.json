@@ -1,0 +1,137 @@
+{
+  "name": "@michengai/dsh-im-connect",
+  "version": "1.0.58-wps.1",
+  "description": "DSH IM Connect — 将主流即时通讯平台接入本机 DeepSeek Harness · Connect major messaging platforms to local DeepSeek Harness agents",
+  "type": "module",
+  "packageManager": "pnpm@11.22.0",
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./client": "./lib/client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json",
+    "./icon": "./assets/icon.svg",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "locale",
+    "lib",
+    "src",
+    "client.js",
+    "cordis.patch.yml",
+    "assets",
+    "README.md",
+    "README.en.md",
+    "README.zh-CN.md",
+    "SECURITY.md",
+    "CHANGELOG.md",
+    "CHANGELOG.zh-CN.md",
+    "README.ja.md",
+    "README.es.md",
+    "README.fr.md",
+    "README.de.md",
+    "README.ru.md",
+    "README.pt.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lin7397100/dsh-wpsxiezuo.git"
+  },
+  "bugs": {
+    "url": "https://github.com/lin7397100/dsh-wpsxiezuo/issues"
+  },
+  "homepage": "https://github.com/lin7397100/dsh-wpsxiezuo#readme",
+  "author": {
+    "name": "MichengAI",
+    "url": "https://github.com/MichengAI"
+  },
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "im",
+    "messaging",
+    "telegram",
+    "dingtalk",
+    "feishu",
+    "lark",
+    "wecom",
+    "qqbot",
+    "ai-agent"
+  ],
+  "icon": "./assets/icon.svg",
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node scripts/copy-client.mjs",
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "prepublishOnly": "npm test"
+  },
+  "license": "Apache-2.0",
+  "engines": {
+    "node": "^22.19.0 || >=24.0.0",
+    "dsh": ">=0.2.2-rc.1 <0.3.0-0"
+  },
+  "dependencies": {
+    "@larksuiteoapi/node-sdk": "^1.36.0",
+    "@tencent-connect/qqbot-connector": "^1.2.0",
+    "@wecom/aibot-node-sdk": "^1.0.7",
+    "dingtalk-stream": "^2.1.4",
+    "open-event-sdk": "^1.0.2",
+    "qrcode": "^1.5.4",
+    "undici": "^6.29.1"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.0.2",
+    "@deepseek-ai/dsh-agent": ">=0.2.2-rc.1 <0.3.0-0",
+    "@deepseek-ai/dsh-client-locale": ">=0.2.2-rc.1 <0.3.0-0",
+    "@deepseek-ai/dsh-client-ui-primitives": ">=0.2.2-rc.1 <0.3.0-0",
+    "@deepseek-ai/dsh-client-ui-settings": ">=0.2.2-rc.1 <0.3.0-0",
+    "@deepseek-ai/dsh-client-ui-slots": ">=0.2.2-rc.1 <0.3.0-0",
+    "@deepseek-ai/dsh-host-webserver": ">=0.2.2-rc.1 <0.3.0-0",
+    "@deepseek-ai/schemastery": "^3.18.2",
+    "react": "^18.2.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "4.2.0-alpha.2",
+    "@deepseek-ai/dsh-agent": "0.2.3-alpha.3",
+    "@deepseek-ai/dsh-client-locale": "0.2.3-alpha.3",
+    "@deepseek-ai/dsh-client-ui-primitives": "0.2.3-alpha.3",
+    "@deepseek-ai/dsh-client-ui-settings": "0.2.3-alpha.3",
+    "@deepseek-ai/dsh-client-ui-slots": "0.2.3-alpha.3",
+    "@deepseek-ai/dsh-error": "0.2.3-alpha.3",
+    "@deepseek-ai/dsh-host-webserver": "0.2.3-alpha.3",
+    "@deepseek-ai/schemastery": "3.20.0-alpha.2",
+    "@types/node": "^22.10.0",
+    "@types/qrcode": "^1.5.6",
+    "esbuild": "^0.25.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "typescript": "5.9.3",
+    "@deepseek-ai/dsh-llm": "0.2.3-alpha.3"
+  },
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-client-ui-workspace"
+      ],
+      "platform": "web"
+    }
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
+}
